@@ -1,0 +1,6 @@
+docker exec -it nginx-app sh
+apk update && apk add apache2-utils
+htpasswd -c /etc/nginx/.htpasswd admin
+
+
+docker run --rm jordi/ab -n 100 -c 10 http://host.docker.internal:8080/
